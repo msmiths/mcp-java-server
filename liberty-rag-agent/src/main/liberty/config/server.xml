@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<server description="WebSphere Liberty RAG Agent Server">
+
+    <!-- Enable features -->
+    <featureManager>
+        <feature>restfulWS-3.1</feature>
+        <feature>jsonb-3.0</feature>
+        <feature>jsonp-2.1</feature>
+        <feature>cdi-4.0</feature>
+        <feature>servlet-6.0</feature>
+        <feature>mpConfig-3.1</feature>
+        <feature>enterpriseBeansLite-4.0</feature>
+        <feature>transportSecurity-1.0</feature>
+        <feature>mcpServer-1.0</feature>
+    </featureManager>
+
+    <keyStore
+        id="defaultKeyStore"
+        password="${TRUSTSTORE_PASSWORD}"
+        location="${TRUSTSTORE_PATH}"
+    />
+
+    <!-- HTTP endpoint configuration -->
+    <httpEndpoint 
+        id="defaultHttpEndpoint"
+        host="*"
+        httpPort="${HTTP_PORT}"
+        httpsPort="${HTTPS_PORT}"
+    />
+
+    <!-- Application configuration -->
+    <webApplication
+        id="liberty-rag-agent" 
+        location="liberty-rag-agent-1.0.0.war" 
+        contextRoot="/rag"
+    >
+        <classloader delegation="parentLast" />
+    </webApplication>
+
+    <!-- Logging configuration -->
+    <logging
+        traceSpecification="*=info:com.ibm.mcp.rag.*=fine"
+        maxFileSize="20"
+        maxFiles="10"
+        consoleLogLevel="INFO"
+    />
+
+</server>
+
+<!-- Made with Bob -->

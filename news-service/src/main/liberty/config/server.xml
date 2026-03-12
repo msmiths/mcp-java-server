@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<server description="MCP News Service">
+
+    <featureManager>
+        <feature>mcpServer-1.0</feature>
+        <feature>enterpriseBeansLite-4.0</feature>
+        <feature>transportSecurity-1.0</feature>
+        <feature>beanValidation-3.0</feature>
+    </featureManager>
+
+    <keyStore
+        id="defaultKeyStore"
+        password="${TRUSTSTORE_PASSWORD}"
+        location="${TRUSTSTORE_PATH}"
+    />
+
+    <httpEndpoint
+        id="defaultHttpEndpoint"
+        host="*"
+        httpPort="${HTTP_PORT}"
+        httpsPort="${HTTPS_PORT}"
+    />
+
+    <applicationManager autoExpand="true"/>
+
+    <webApplication contextRoot="news" location="mcp-news-service-1.0.0.war" />
+
+</server>
+
+<!-- Made with Bob -->
